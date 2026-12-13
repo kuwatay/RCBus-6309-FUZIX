@@ -1,0 +1,25 @@
+RCBus-6309 FUZIX kernel patches
+
+Copyright (c) 2026 Yoshitaka Kuwata (original port modifications only)
+
+The port modifications in port-v01-uart.patch, port-v02-vdp-timer.patch and
+port-v05-autoboot.patch are licensed under the GNU General Public License,
+version 2. See ../LICENSES/GPL-2.0.txt.
+
+The patches include context and modifications of existing FUZIX code.
+All upstream copyright and license notices must be preserved. Any upstream
+permission to use later GPL versions remains unaffected.
+
+Base revision: 776bfc942c0ce3f5b86e4c48848d154a60ff1cb6
+Upstream: https://codeberg.org/EtchedPixels/FUZIX
+Historical source: https://github.com/EtchedPixels/FUZIX
+
+Changes made on 2026-12-12:
+- port-v01-uart.patch: UART initial baud rate changed to 115200.
+- port-v02-vdp-timer.patch: TMS9918A VBlank timer and bring-up diagnostics.
+- port-v05-autoboot.patch: default hda1, CF master-only probing, diagnostic
+  removal and platform display name support.
+
+This notice supplements, but does not replace, notices in the modified
+source files. When distributing modified FUZIX sources, mark each modified
+file with the nature and date of the changes and preserve upstream notices.

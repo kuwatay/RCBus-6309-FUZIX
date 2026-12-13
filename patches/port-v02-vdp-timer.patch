@@ -1,0 +1,170 @@
+--- a/Kernel/platform/platform-rcbus-6809/rcbus-6809.s
++++ b/Kernel/platform/platform-rcbus-6809/rcbus-6809.s
+@@ -68,24 +68,62 @@
+ 
+ init_hardware:
+ 	jsr size_ram
+-	ldx #$FE60		; 6840 PTM at I/O 0x60
+-	lda #1
+-	sta 1,x			; Enable CR1, set CR2 to be
+-				; square wave no IRQ, refclk, 16bit
+-	lda #0x01
+-	sta ,x			; Reset the chip, CR1 config doesn't matter
+-				; providing output is disabled
+-	ldd #CLKVAL
+-	std 6,x			; Timer 3
+-	clr 1,x			; CR2 square, no IRQ, no out, no input,
+-				; CR3 accessible
+-	lda #0x43		; counter mode, count E clocks, prescale
+-				; IRQ on
+-	sta ,x
+-	lda #0x01
+-	sta 1,x			; Back to CR1
+-	clr ,x			; out of reset
++
++	; TMS9918A: blank display, 16 KiB VRAM, VBlank IRQ.
++	; Keep CPU IRQ masked until fuzix_main enables it.
++	ldx #vdp_init_table
++vdp_init_next:
++	ldd ,x++
++	cmpb #$FF
++	beq vdp_init_done
++	pshs a
++	lda $FE99		; clear status and reset control latch
++	bsr vdp_init_delay
++	puls a
++	sta $FE99
++	bsr vdp_init_delay
++	stb $FE99
++	bsr vdp_init_delay
++	bra vdp_init_next
++vdp_init_done:
+ 	rts
++vdp_init_delay:
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	orcc #0
++	rts
++vdp_init_table:
++	.db $80,$81		; R1: IRQ off, display off
++	.db $00,$80
++	.db $06,$82
++	.db $80,$83
++	.db $00,$84
++	.db $36,$85
++	.db $07,$86
++	.db $F4,$87
++	.db $A0,$81		; R1: IRQ on, display off
++	.db $00,$FF		; terminator (not written)
+ 
+         .area .common
+ 
+--- a/Kernel/platform/platform-rcbus-6809/devtty.c
++++ b/Kernel/platform/platform-rcbus-6809/devtty.c
+@@ -20,7 +20,7 @@
+ };
+ 
+ static volatile struct uart16x50 * const uart = (struct uart16x50 *)0xFEC0;
+-static volatile uint8_t * const ptm = (uint8_t *)0xFE60;
++static volatile uint8_t * const vdp_status = (uint8_t *)0xFE99;
+ 
+ static unsigned char tbuf1[TTYSIZ];
+ static unsigned char tbuf2[TTYSIZ];
+@@ -159,28 +159,42 @@
+ 	tty_poll(2, uart + 1);
+ }
+ 
+-static uint8_t tick;
++static volatile uint8_t tick;
++static uint8_t vdp_div;
++/* Saturating diagnostic: completed timer_interrupt calls, up to ten. */
++volatile uint8_t vdp_ticks_seen;
++
++static void vdp_timer_poll(void)
++{
++	/* Status read acknowledges VBlank and resets the control latch. */
++	uint8_t status = *vdp_status;
++	if (!(status & 0x80))
++		return;
++	if (++vdp_div == 6) {
++		vdp_div = 0;
++		if (tick != 255)
++			tick++;
++	}
++}
+ 
+ void plt_interrupt(void)
+ {
++	vdp_timer_poll();
+ 	tty_interrupt();
+-	if (ptm[1] & 0x80) {	/* Timer interrupts present, must be timer 3 */
+-		ptm[6];	/* Clear the interrupt */
+-		tick++;
+-		while(tick) {
+-			timer_interrupt();
+-			tick--;
+-		}
++	/* Drain pending ticks even on a UART-only IRQ. */
++	while (tick) {
++		tick--;
++		timer_interrupt();
++		if (vdp_ticks_seen < 10)
++			vdp_ticks_seen++;
+ 	}
+ 	wakeup(&plt_interrupt);
+ }
+ 
+ void plt_reinterrupt(void)
+ {
++	vdp_timer_poll();
+ 	tty_interrupt();
+-	if (ptm[1] & 0x80) {
+-		ptm[6];
+-		tick++;
+-	}
+ 	wakeup(&plt_interrupt);
+ }
++
+--- a/Kernel/platform/platform-rcbus-6809/main.c
++++ b/Kernel/platform/platform-rcbus-6809/main.c
+@@ -8,11 +8,19 @@
+ uint16_t swap_dev = 0xFFFF;
+ uint8_t rtc_shadow;
+ 
++extern volatile uint8_t vdp_ticks_seen;
++static uint8_t vdp_reported;
++
+ void plt_idle(void)
+ {
+   irqflags_t irq = di();
+   tty_interrupt();
+   irqrestore(irq);
++  /* One-time bring-up marker, outside the hardware IRQ handler. */
++  if (!vdp_reported && vdp_ticks_seen == 10) {
++    vdp_reported = 1;
++    kprintf("\nVDP timer: 10 ticks delivered\n");
++  }
+ }
+ 
+ void do_beep(void)

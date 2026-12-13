@@ -1,0 +1,15 @@
+services:
+  dev:
+    image: fuzix-6809-dev:port-v1.0-rc1
+    platform: linux/amd64
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+      args:
+        JOBS: "${JOBS:-4}"
+        BASE_IMAGE: "${BASE_IMAGE:-debian:12}"
+    volumes:
+      - .:/work
+    working_dir: /work
+    stdin_open: true
+    tty: true

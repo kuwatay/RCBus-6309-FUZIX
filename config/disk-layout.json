@@ -1,0 +1,1 @@
+{"sector_size":512,"kernel_start":2,"kernel_sectors":104,"rootfs_start":2048,"rootfs_sectors":32768,"isize":256,"byte_order":"big","image_size":17825792}

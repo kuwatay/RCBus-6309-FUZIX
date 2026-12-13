@@ -1,0 +1,32 @@
+# Upstream source checkout
+/FUZIX/
+# Local generated artifacts
+/output/
+/release/
+/diagnostic/build/
+# macOS
+.DS_Store
+._*
+__MACOSX/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+# Editor files
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+# Local configuration and credentials
+.env
+.env.local
+.env.*.local
+
+# Historical build logs
+/docs/history/*.log
+
+# Private development history
+/docs/history/

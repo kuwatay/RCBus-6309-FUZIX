@@ -1,0 +1,38 @@
+RCBus-6309-FUZIX — Licensing notice
+
+This repository is a multi-license project. No single license covers all
+components or generated artifacts.
+
+1. Original project material
+
+Copyright (c) 2026 Yoshitaka Kuwata
+
+Original, independently developed project material to which the project
+maintainer holds the necessary rights is licensed under the MIT License
+(see LICENSES/MIT.txt). This includes the original portions of bootrom/,
+diagnostic/, scripts/, docker/, config/, the top-level Makefile and
+compose.yaml, and original project documentation and tests.
+This grant excludes third-party material and FUZIX-derived code, even if
+located in those directories. Existing file-specific notices are retained.
+
+2. FUZIX kernel modifications
+
+The FUZIX kernel patches in patches/ are distributed under GNU GPL version 2
+(see patches/LICENSE and LICENSES/GPL-2.0.txt). Original upstream copyright
+and license notices remain applicable; any upstream permission to use a
+later GPL version is not withdrawn by this notice.
+
+3. Third-party material
+
+FUZIX, its libraries and applications, GCC, LWTOOLS, the GCC6809 patch,
+and Debian packages remain subject to their respective upstream licenses.
+No rights in third-party material are granted by the project MIT license.
+See THIRD_PARTY.md for component details and source references.
+
+4. Generated artifacts
+
+A generated ROM, kernel, filesystem, CF image, or container image is not
+necessarily covered by the MIT license. Its constituent components retain
+their applicable licenses. Binary redistribution requires compliance with
+all applicable terms, including source and relinking requirements where
+applicable.

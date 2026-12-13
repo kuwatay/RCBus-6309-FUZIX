@@ -1,0 +1,92 @@
+--- a/Kernel/platform/platform-rcbus-6809/config.h
++++ b/Kernel/platform/platform-rcbus-6809/config.h
+@@ -67,7 +67,7 @@
+                               /* Temp FIXME set to serial port for debug ease */
+ 
+ /* We need a tidier way to do this from the loader */
+-#define CMDLINE	NULL	  /* Location of root dev name */
++#define CMDLINE	"hda1"	  /* Location of root dev name */
+ 
+ /* Device parameters */
+ #define NUM_DEV_TTY	2
+--- a/Kernel/platform/platform-rcbus-6809/platform_ide.h
++++ b/Kernel/platform/platform-rcbus-6809/platform_ide.h
+@@ -6,3 +6,6 @@
+ #define IDE_REG_CS1_BASE 0xFE10
+ #define IDE_IS_MMIO  1		/* MMIO IDE */
+ #define IDE_8BIT_ONLY
++
++/* RCBus-6309: only probe the CF master. */
++#define IDE_DRIVE_COUNT 1
+--- a/Kernel/platform/platform-rcbus-6809/devtty.c
++++ b/Kernel/platform/platform-rcbus-6809/devtty.c
+@@ -161,8 +161,6 @@
+ 
+ static volatile uint8_t tick;
+ static uint8_t vdp_div;
+-/* Saturating diagnostic: completed timer_interrupt calls, up to ten. */
+-volatile uint8_t vdp_ticks_seen;
+ 
+ static void vdp_timer_poll(void)
+ {
+@@ -185,8 +183,6 @@
+ 	while (tick) {
+ 		tick--;
+ 		timer_interrupt();
+-		if (vdp_ticks_seen < 10)
+-			vdp_ticks_seen++;
+ 	}
+ 	wakeup(&plt_interrupt);
+ }
+--- a/Kernel/platform/platform-rcbus-6809/main.c
++++ b/Kernel/platform/platform-rcbus-6809/main.c
+@@ -8,19 +8,12 @@
+ uint16_t swap_dev = 0xFFFF;
+ uint8_t rtc_shadow;
+ 
+-extern volatile uint8_t vdp_ticks_seen;
+-static uint8_t vdp_reported;
+ 
+ void plt_idle(void)
+ {
+   irqflags_t irq = di();
+   tty_interrupt();
+   irqrestore(irq);
+-  /* One-time bring-up marker, outside the hardware IRQ handler. */
+-  if (!vdp_reported && vdp_ticks_seen == 10) {
+-    vdp_reported = 1;
+-    kprintf("\nVDP timer: 10 ticks delivered\n");
+-  }
+ }
+ 
+ void do_beep(void)
+--- a/Kernel/Makefile
++++ b/Kernel/Makefile
+@@ -1,6 +1,9 @@
+ # Define V=1 for more verbose compilation.
+ 
+ TARGET_LIST = $(wildcard platform/platform-*)
++
++# Display name only; preserve the upstream build target.
++PLATFORM_NAME ?= $(TARGET)
+ 
+ export ROOT_DIR
+ 
+@@ -117,7 +120,7 @@
+ include/kernel.h: include/sysinfoblk.h
+ 
+ include/sysinfoblk.h: tools/makeversion
+-	$(QUIET_GEN)tools/makeversion $(VERSION) $(SUBVERSION) $(TARGET)
++	$(QUIET_GEN)tools/makeversion $(VERSION) $(SUBVERSION) $(PLATFORM_NAME)
+ 
+ $(C1OBJS): %$(BINEXT): %.c
+ 	$(QUIET_CC)$(CROSS_CC) $(CROSS_CCOPTS) $(CROSS_CC_SEG1) $<
+@@ -162,7 +165,7 @@
+ 	$(QUIET_AS)$(CROSS_AS) $(ASOPTS) -o $*$(BINEXT) $<
+ 
+ version.c: tools/makeversion
+-	$(QUIET_GEN)tools/makeversion $(VERSION) $(SUBVERSION) $(TARGET)
++	$(QUIET_GEN)tools/makeversion $(VERSION) $(SUBVERSION) $(PLATFORM_NAME)
+ 
+ font/font8x8_exp2.c: font/font8x8.c tools/fontexpand
+ 	$(QUIET_GEN)tools/fontexpand <font/font8x8.c >font/font8x8_exp2.c

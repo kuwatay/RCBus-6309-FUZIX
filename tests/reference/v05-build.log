@@ -1,0 +1,167 @@
+/work/output/port-v02-KoRVX3sj/port-v02-vdp-timer.patch:148: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
+PASS: generated v0.5 patch
+make: Entering directory '/tmp/fuzix-v05.81L2dM/Kernel'
+cc     tools/makeversion.c   -o tools/makeversion
+tools/makeversion 0.5 "" rcbus-6309
+ln -sf platform/platform-rcbus-6809 build
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 start.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text -mfar-code-page=1 devio.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text -mfar-code-page=1 kdata.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text -mfar-code-page=1 inode.c
+inode.c: In function 'dev_openi':
+inode.c:357:17: warning: value computed is not used [-Wunused-value]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text -mfar-code-page=1 tty.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_proc.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 process.c
+process.c: In function 'makeproc':
+process.c:339:3: warning: value computed is not used [-Wunused-value]
+process.c:341:3: warning: value computed is not used [-Wunused-value]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/malloc.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/simple.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank8k.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank16k.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank16k_low.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank32k.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank8086.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank16kfc.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/banksplit.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/flat_small.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bankfixed.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/bank65c816.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/flat.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/flat_mem.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/buddy.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 kmod.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 devsys.c
+devsys.c: In function 'sys_read':
+devsys.c:44:12: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+devsys.c: In function 'sys_write':
+devsys.c:94:11: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 swap.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 page.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 usermem.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 timer.c
+timer.c: In function 'updatetod':
+timer.c:98:9: warning: unused variable 'slide' [-Wunused-variable]
+timer.c:97:10: warning: unused variable 'rtcnew' [-Wunused-variable]
+timer.c: At top level:
+timer.c:63:16: warning: 'rtcsync' defined but not used [-Wunused-variable]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 audio.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 level2.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 devinput.c
+devinput.c: In function 'inputdev_ioctl':
+devinput.c:57:18: warning: unused variable 'r' [-Wunused-variable]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers  filesys.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers  version.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers  blk400.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers  blk512.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 font/font4x6.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 font/font6x8.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 font/font8x8.c
+cc     tools/fontexpand.c   -o tools/fontexpand
+tools/fontexpand <font/font8x8.c >font/font8x8_exp2.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 font/font8x8_exp2.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 font/font4x8.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.video -mdata-section=.videodata -mfar-code-page=4 vt.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_fs.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_level2.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 select.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_fs2.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_fs3.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_net.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_other.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_exec.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 mm/memalloc_none.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 syscall_exec16.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -mcode-section=.text2 -mfar-code-page=2 network.c
+m6809-unknown-as  -o cpu-6809/lowlevel-6809.o cpu-6809/lowlevel-6809.s
+m6809-unknown-as  -o cpu-6809/usermem_std-6809.o cpu-6809/usermem_std-6809.s
+make -C platform/platform-rcbus-6809
+make[1]: Entering directory '/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809'
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c devices.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c main.c
+main.c: In function 'plt_idle':
+main.c:15:3: warning: implicit declaration of function 'tty_interrupt' [-Wimplicit-function-declaration]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c libc.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c devtty.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c devinput.c
+devinput.c: In function 'plt_input_write':
+devinput.c:125:5: warning: statement with no effect [-Wunused-value]
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 -c discard.c
+m6809-unknown-as  crt0.s -o crt0.o
+m6809-unknown-as  rcbus-6809.s -o rcbus-6809.o
+m6809-unknown-as  ide.s -o ide.o
+m6809-unknown-as  sdcard.s -o sdcard.o
+m6809-unknown-as  tricks.s -o tricks.o
+m6809-unknown-as  commonmem.s -o commonmem.o
+m6809-unknown-as  mem-rcbus.s -o mem-rcbus.o
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c ../../dev/blkdev.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c ../../dev/devide.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c ../../dev/ds1302.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.text2 -mfar-code-page=2 -c ../../dev/devsd.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 -c ../../dev/devide_discard.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 -c ../../dev/mbr.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 -c ../../dev/ds1302_discard.c
+m6809-unknown-gcc -c -Wall -Os -msoft-reg-count=0 -mfar-stack-param -I/tmp/fuzix-v05.81L2dM/Kernel/cpu-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809 -I/tmp/fuzix-v05.81L2dM/Kernel/include -fno-cprop-registers -I../../dev/ -mcode-section=.discard -mdata-section=.discard -mfar-code-page=3 -c ../../dev/devsd_discard.c
+m6809-unknown-as  ../../dev/ds1302_6809.s -o ds1302_6809.o
+make[1]: Leaving directory '/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809'
+cc     tools/decbdragon.c   -o tools/decbdragon
+cc     tools/decb-image.c   -o tools/decb-image
+cc     tools/visualize6809.c   -o tools/visualize6809
+cc     tools/diskpad.c   -o tools/diskpad
+make -C platform/platform-rcbus-6809 image
+make[1]: Entering directory '/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809'
+m6809-unknown-ld -o ../../fuzix.bin -Map=../../fuzix.map --script=fuzix.link --oformat=decb \
+crt0.o commonmem.o mem-rcbus.o \
+rcbus-6809.o ../../bank16k.o ds1302.o ds1302_6809.o \
+../../devinput.o devinput.o ../../memalloc_none.o \
+../../start.o ../../version.o ../../cpu-6809/lowlevel-6809.o \
+tricks.o main.o ../../timer.o ../../kdata.o devices.o ../../blk512.o \
+../../devio.o ../../filesys.o ../../process.o ../../inode.o ../../syscall_fs.o \
+../../syscall_proc.o ../../syscall_other.o ../../mm.o ../../swap.o \
+../../tty.o ../../devsys.o ../../usermem.o ../../syscall_fs2.o ../../syscall_fs3.o \
+../../syscall_exec16.o ../../syscall_exec.o devtty.o libc.o \
+devide.o blkdev.o ide.o devsd.o sdcard.o \
+devide_discard.o mbr.o discard.o ds1302_discard.o devsd_discard.o
+../../tools/pad256 ../../fuzix.bin
+38+0 records in
+38+0 records out
+../../tools/lw-checkmap ../../fuzix.map
+free 0xb0a0-0xf000 = 16224
+free 0xf92b-0xfff0 = 1733
+../../tools/decb-image <../../fuzix.bin fuzix.img
+# Pack the common down lower
+dd if=fuzix.img bs=61440 skip=1 >fuzix.high
+0+1 records in
+0+1 records out
+4096 bytes (4.1 kB, 4.0 KiB) copied, 0.00137038 s, 3.0 MB/s
+dd if=fuzix.high of=fuzix.img bs=49152 seek=1
+0+1 records in
+0+1 records out
+4096 bytes (4.1 kB, 4.0 KiB) copied, 0.00160312 s, 2.6 MB/s
+#rm fuzix.high
+make[1]: Leaving directory '/tmp/fuzix-v05.81L2dM/Kernel/platform/platform-rcbus-6809'
+tools/visualize6809 < fuzix.map
+CCCCCCCCCCCCC222 222222222222222b bbbbbbBBXXXXX### ############USS# 
+CCCCCCCCCCCC2222 222222222222222b bbbbbBBBXXXX#### ############USS# 
+CCCCCCCCCCCC2222 222222222222222b bbbbbBBBXXXX#### ############US## 
+CCCCCCCCCCCC2222 22222222222222db bbbbbBBXXXXX#### ############SS#@ 
+
+make: Leaving directory '/tmp/fuzix-v05.81L2dM/Kernel'
+free 0xb0a0-0xf000 = 16224
+free 0xf92b-0xfff0 = 1733
+PASS: kernel LBA 2..105; hda1 LBA 2048..34815; 17825792 bytes
+cf-port-v05.img: OK
+fuzix.img: OK
+rootfs.img: OK
+boot-v02-16k.bin: OK
+boot-v02-512k.bin: OK
+fuzix.bin: OK
+port-v01-uart.patch: OK
+port-v02-vdp-timer.patch: OK
+port-v05-autoboot.patch: OK
+fuzix.high: OK
+PASS: artifacts in /work/output/port-v05-AkSAd0IF
